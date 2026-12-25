@@ -8,6 +8,12 @@
 
 [Sign-in screen](docs/login.png) · [Mobile layout](docs/mobile.png)
 
+## Cloud deployment
+
+The [Render Blueprint](render.yaml) builds the [Docker image](Dockerfile) from main after successful checks. Use the Free instance and a dedicated free Neon PostgreSQL database. In Render, set the secret DATABASE_URL to the direct PostgreSQL connection URI from Neon. Never commit the URI or include it in screenshots. The cloud profile requires a database and verifies the remote TLS certificate. The local H2 file is separate and is never uploaded.
+
+Use synthetic data only. On free hosting the first visit after inactivity can take about a minute. After a restart, sign in again to retrieve saved transactions. No shared demonstration password is required.
+
 ## Run locally
 
 Use a JDK (21 recommended), Git and a browser. The Maven wrapper downloads Maven and dependencies on the first build. No external database, API keys or paid services are required.
@@ -35,7 +41,7 @@ On Windows use `mvnw.cmd clean package` in Command Prompt. On macOS, `./Start.co
 flowchart LR
   Browser[HTML, CSS and JavaScript] -->|JSON and session cookie| API[Spring Boot REST controller]
   API -->|Prepared statements| JDBC[JdbcTemplate]
-  JDBC --> H2[(H2 file database)]
+  JDBC --> DB[(H2 locally or Neon PostgreSQL in cloud)]
 ~~~
 
 Spring Boot serves the [web client](src/main/resources/static) and [REST API](src/main/java/finance/FinanceFlow.java) from one origin. The controller validates requests, hashes passwords with PBKDF2 and derives the account ID from the session. Every ledger query includes the owner ID. Sessions expire after 30 minutes of inactivity.
@@ -78,7 +84,7 @@ Validation errors return 400, invalid credentials or expired sessions 401, missi
 
 ## Verification
 
-Run `./mvnw test` for [integration tests](src/test/java/finance/FinanceFlowTest.java) against an isolated in-memory database. [GitHub Actions](.github/workflows/check.yml) also runs a [Chromium test](ui/check.cjs) against the packaged server and captures screenshots using synthetic data.
+Run `./mvnw test` for [integration tests](src/test/java/finance/FinanceFlowTest.java) against an isolated in-memory database. CI also runs the same tests against a temporary PostgreSQL 17 service. [GitHub Actions](.github/workflows/check.yml) also runs a [Chromium test](ui/check.cjs) against the packaged server and captures screenshots using synthetic data.
 
 ## Team and contributions
 
