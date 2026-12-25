@@ -27,6 +27,10 @@ class CloudDatabase {
         String ssl = "127.0.0.1".equals(uri.getHost()) ? "disable" : "verify-full";
         HikariDataSource pool = new HikariDataSource();
         pool.setJdbcUrl("jdbc:postgresql://" + uri.getHost() + port + uri.getPath() + "?sslmode=" + ssl);
+        // Use the JRE CA bundle in the container, retaining certificate and hostname checks.
+        if ("verify-full".equals(ssl)) {
+            pool.addDataSourceProperty("sslfactory", "org.postgresql.ssl.DefaultJavaSSLFactory");
+        }
         pool.setUsername(login[0]);
         pool.setPassword(login[1]);
         pool.setMaximumPoolSize(4);
