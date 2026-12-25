@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
 (async()=>{
-const browser=await chromium.launch();
+const browser=await chromium.launch({channel:'chrome'});
 const p=await browser.newPage({viewport:{width:1320,height:940}});
 p.setDefaultTimeout(4000);
 p.on('pageerror',console.log);

@@ -4,11 +4,11 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
@@ -16,12 +16,11 @@ jobs:
       - run: ./mvnw -B package
       - run: |
           npm install --no-save playwright@1.56.1
-          npx playwright install chromium --only-shell
           java -jar target/*.jar --server.port=18475 > server.log 2>&1 &
           curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:18475/ > /dev/null
           mkdir -p docs
           node ui/check.cjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: screenshots
