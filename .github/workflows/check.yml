@@ -13,7 +13,7 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - run: ./mvnw -B package
+      - run: mvn -B package
       - run: |
           npm install --no-save playwright@1.56.1
           java -jar target/*.jar --server.port=18475 > server.log 2>&1 &

@@ -1,41 +1,133 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FinanceFlow • Personal ledger</title>
-<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
-</head>
-<body>
-<header><nav><strong><i>↗</i> FinanceFlow</strong><span id="who"></span><button hidden id="logout">Sign out</button></nav></header>
-<main>
-<section hidden id="welcome">
-<div class="hero"><small>PERSONAL FINANCE</small><h1>Your money,<br>month by month.</h1><p>Track spending, set a budget and see where your money goes.</p></div>
-<form id="auth"><h2 id="heading">Sign in</h2>
-<label>Username<input name="username" required pattern="[A-Za-z0-9_]{3,32}" title="3–32 letters, numbers or underscores" autocomplete="username"></label>
-<label>Password<input type="password" name="password" required minlength="8" maxlength="100" placeholder="At least 8 characters" autocomplete="current-password"></label>
-<button class="primary" id="submitAuth">Sign in</button>
-<button type="button" id="switch">Create an account</button></form>
-</section>
-<section hidden id="dashboard">
-<div class="row"><h1>Overview</h1><input type="month" id="month" aria-label="Month" required><button class="primary" id="add">＋ Add transaction</button></div>
-<div class="grid">
-<article class="hero"><small>MONTHLY BALANCE</small><h1 id="total"></h1><div class="metrics"><div>↙ Income<b id="earned"></b></div><div>↗ Expenses<b id="spent"></b></div></div></article>
-<article><div class="row"><h2>Monthly budget</h2><button id="limit">Set budget</button></div><h2 id="budgetText"></h2><progress id="bar" max="1" value="0"></progress><p id="remaining"></p></article>
-</div>
-<div class="grid bottom">
-<article><div class="row"><h2>Transactions</h2><select id="filter" aria-label="Filter by category"><option value="">All categories</option></select></div><div id="rows"></div></article>
-<article><h2>Spending by category</h2><div id="ring"><b id="percent"></b></div><div id="legend"></div></article>
-</div></section>
-</main>
-<dialog id="modal"><form id="editor">
-<div class="row"><h2 id="formTitle"></h2><button type="button" id="close" aria-label="Close">×</button></div>
-<fieldset id="details">
-<label>Type<select name="type"><option>Expense</option><option>Income</option></select></label>
-<label>Description<input name="title" maxlength="80" required placeholder="e.g. Groceries"></label>
-<label>Category<select name="category"></select></label>
-<label>Date<input type="date" name="booked" required></label>
-</fieldset>
-<label>Amount (PLN)<input type="number" step=".01" max="9999999999.99" required name="amount"></label>
-<div class="row"><button id="remove" type="button">Delete</button><button class="primary">Save</button></div>
-</form></dialog>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FinanceFlow • Personal ledger</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong><i>↗</i> FinanceFlow</strong><span id="who"></span
+        ><button hidden id="logout">Sign out</button>
+      </nav>
+    </header>
+    <main>
+      <section hidden id="welcome">
+        <div class="hero">
+          <small>PERSONAL FINANCE</small>
+          <h1>Your money,<br />month by month.</h1>
+          <p>Track spending, set a budget and see where your money goes.</p>
+        </div>
+        <form id="auth">
+          <h2 id="heading">Sign in</h2>
+          <label
+            >Username<input
+              name="username"
+              required
+              pattern="[A-Za-z0-9_]{3,32}"
+              title="3–32 letters, numbers or underscores"
+              autocomplete="username"
+          /></label>
+          <label
+            >Password<input
+              type="password"
+              name="password"
+              required
+              minlength="8"
+              maxlength="100"
+              placeholder="At least 8 characters"
+              autocomplete="current-password"
+          /></label>
+          <button class="primary" id="submitAuth">Sign in</button>
+          <button type="button" id="switch">Create an account</button>
+        </form>
+      </section>
+      <section hidden id="dashboard">
+        <div class="row">
+          <h1>Overview</h1>
+          <input type="month" id="month" aria-label="Month" required /><button
+            class="primary"
+            id="add"
+          >
+            ＋ Add transaction
+          </button>
+        </div>
+        <div class="grid">
+          <article class="hero">
+            <small>MONTHLY BALANCE</small>
+            <h1 id="total"></h1>
+            <div class="metrics">
+              <div>↙ Income<b id="earned"></b></div>
+              <div>↗ Expenses<b id="spent"></b></div>
+            </div>
+          </article>
+          <article>
+            <div class="row">
+              <h2>Monthly budget</h2>
+              <button id="limit">Set budget</button>
+            </div>
+            <h2 id="budgetText"></h2>
+            <progress id="bar" max="1" value="0"></progress>
+            <p id="remaining"></p>
+          </article>
+        </div>
+        <div class="grid bottom">
+          <article>
+            <div class="row">
+              <h2>Transactions</h2>
+              <select id="filter" aria-label="Filter by category">
+                <option value="">All categories</option>
+              </select>
+            </div>
+            <div id="rows"></div>
+          </article>
+          <article>
+            <h2>Spending by category</h2>
+            <div id="ring"><b id="percent"></b></div>
+            <div id="legend"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+    <dialog id="modal">
+      <form id="editor">
+        <div class="row">
+          <h2 id="formTitle"></h2>
+          <button type="button" id="close" aria-label="Close">×</button>
+        </div>
+        <fieldset id="details">
+          <label
+            >Type<select name="type">
+              <option>Expense</option>
+              <option>Income</option>
+            </select></label
+          >
+          <label
+            >Description<input
+              name="title"
+              maxlength="80"
+              required
+              placeholder="e.g. Groceries"
+          /></label>
+          <label>Category<select name="category"></select></label>
+          <label>Date<input type="date" name="booked" required /></label>
+        </fieldset>
+        <label
+          >Amount (PLN)<input
+            type="number"
+            step=".01"
+            max="9999999999.99"
+            required
+            name="amount"
+        /></label>
+        <div class="row">
+          <button id="remove" type="button">Delete</button
+          ><button class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
