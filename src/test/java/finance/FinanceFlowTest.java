@@ -37,6 +37,8 @@ class FinanceFlowTest {
         api.perform(post("/api/transactions").session(user).contentType("application/json").content(entry))
             .andExpect(status().isCreated());
         api.perform(put("/api/budget?month=2026-12").session(user).contentType("application/json")
+            .content("{\"amount\":50}")).andExpect(status().isOk());
+        api.perform(put("/api/budget?month=2026-12").session(user).contentType("application/json")
             .content("{\"amount\":100}")).andExpect(status().isOk());
         api.perform(get(list).session(user)).andExpect(jsonPath("$.budget").value(100))
             .andExpect(jsonPath("$.entries[0].booked").value("2026-12-31"));

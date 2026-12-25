@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: financeflow-vistula-73875
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: checksPass
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        sync: false
