@@ -14,7 +14,7 @@ Create a new account with a unique test username and password. If Render display
 
 ## Cloud deployment
 
-The [Render Blueprint](render.yaml) builds the [Docker image](Dockerfile) from main after successful checks. Use the Free instance and a dedicated free Neon PostgreSQL database. In Render, set the secret DATABASE_URL to the direct PostgreSQL connection URI from Neon. Never commit the URI or include it in screenshots. The cloud profile requires a database and verifies the remote TLS certificate. The local H2 file is separate and is never uploaded.
+The [Render Blueprint](render.yaml) defines a Docker web service. After both verification jobs pass, GitHub Actions sends the tested main commit to Render through the RENDER_DEPLOY_HOOK repository secret. Only pushes to main in the original repository can trigger publication. Check the Render dashboard for final deployment status. The [Docker image](Dockerfile) contains the frontend and backend. Use the Free instance and a dedicated free Neon PostgreSQL database. In Render, set the secret DATABASE_URL to the direct PostgreSQL connection URI from Neon. Never commit the URI or include it in screenshots. The cloud profile requires a database and verifies the remote TLS certificate. The local H2 file is separate and is never uploaded.
 
 Use synthetic data only. On free hosting the first visit after inactivity can take about a minute. After a restart, sign in again to retrieve saved transactions. No shared demonstration password is required.
 

@@ -50,3 +50,24 @@ jobs:
         env:
           SPRING_PROFILES_ACTIVE: cloud
           DATABASE_URL: postgresql://postgres:ci_only@127.0.0.1:5432/finance
+  publish:
+    needs: [verify, postgres]
+    if: github.repository == 'vistula-team-project-73875/Tean-project-Semestral-project' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - name: Publish the tested commit on Render
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          current=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$current" != "$GITHUB_SHA" ]; then
+            echo "A newer commit is being verified."
+            exit 0
+          fi
+          curl --silent --show-error --fail --max-time 60 --output /dev/null \
+            --request POST "${RENDER_DEPLOY_HOOK}&ref=${GITHUB_SHA}"
