@@ -25,9 +25,13 @@ public class FinanceFlow {
     }
 
     private final JdbcTemplate db;
+    private final String upsertBudget;
     private final Pbkdf2PasswordEncoder passwords = Pbkdf2PasswordEncoder.defaultsForSpringSecurity_v5_8();
 
-    public FinanceFlow(JdbcTemplate db) {
+    public FinanceFlow(JdbcTemplate db, org.springframework.core.env.Environment env) {
+        upsertBudget = env.matchesProfiles("cloud")
+            ? "INSERT INTO budgets(owner,period,amount) VALUES(?,?,?) ON CONFLICT(owner,period) DO UPDATE SET amount=EXCLUDED.amount"
+            : "MERGE INTO budgets(owner,period,amount) KEY(owner,period) VALUES(?,?,?)";
         this.db = db;
     }
 
@@ -114,7 +118,7 @@ public class FinanceFlow {
 
     @PutMapping("/budget")
     void budget(@RequestParam YearMonth month, @Valid @RequestBody Limit limit, HttpSession session) {
-        db.update("MERGE INTO budgets(owner,period,amount) KEY(owner,period) VALUES(?,?,?)",
+        db.update(upsertBudget,
                   current(session).id(),month.toString(),limit.amount());
     }
 }
