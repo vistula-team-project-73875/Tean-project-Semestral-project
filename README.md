@@ -1,5 +1,9 @@
 # Tean project Semestral project
 
+**[Open FinanceFlow](https://financeflow-vistula-73875.onrender.com/)**
+
+Create a new account with a unique test username and password. If Render displays a loading screen, wait for the free instance to wake up. No local installation is required.
+
 **FinanceFlow** is a personal budget tracker for individual accounts. Record income and expenses in PLN, review a month, compare spending with a limit and identify the largest expense categories.
 
 [Local demo after startup](http://127.0.0.1:8080/) · [Repository](https://github.com/vistula-team-project-73875/Tean-project-Semestral-project) · [Test runs](https://github.com/vistula-team-project-73875/Tean-project-Semestral-project/actions) · [Pull requests](https://github.com/vistula-team-project-73875/Tean-project-Semestral-project/pulls?q=is%3Apr)
